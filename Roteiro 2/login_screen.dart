@@ -1,0 +1,6 @@
+import 'package:flutter/material.dart';
+class LoginScreen extends StatelessWidget {
+ const LoginScreen({super.key});
+ void aviso(BuildContext context) => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Demonstração de layout, sem autenticação')));
+ @override Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: const Text('Login')), body: Center(child: SingleChildScrollView(padding: const EdgeInsets.all(24), child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 420), child: Column(mainAxisSize: MainAxisSize.min, children: [const Icon(Icons.lock, size: 64), const SizedBox(height: 28), const TextField(keyboardType: TextInputType.emailAddress, decoration: InputDecoration(labelText: 'Email')), const SizedBox(height: 16), const TextField(obscureText: true, decoration: InputDecoration(labelText: 'Senha')), Align(alignment: Alignment.centerRight, child: TextButton(onPressed: () => aviso(context), child: const Text('Esqueceu a senha?'))), const SizedBox(height: 24), ElevatedButton(onPressed: () => aviso(context), child: const Text('Acessar conta')), OutlinedButton(onPressed: () => aviso(context), child: const Text('Criar conta'))])))));
+}
